@@ -1,0 +1,1641 @@
+[
+    {
+        "id": "549913a62e40ddb6",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4391573b30b94a2b",
+        "type": "group",
+        "z": "549913a62e40ddb6",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "1b34b195b50b1a10"
+        ],
+        "x": 674,
+        "y": 499,
+        "w": 212,
+        "h": 82
+    },
+    {
+        "id": "3a25b4694469f58d",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public Broker",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "5637de7de502fe70",
+        "type": "ui-base",
+        "name": "MQTT Temp Monitor Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "dashboard",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "01b6a8191255f284",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#d4d4d4",
+            "primary": "#80dbff",
+            "bgPage": "#bdbdbd",
+            "groupBg": "#ffffff",
+            "groupOutline": "#ffffff"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "166446b2c1e3c7af",
+        "type": "ui-page",
+        "name": "Main",
+        "ui": "5637de7de502fe70",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "01b6a8191255f284",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "078f552ae8c93425",
+        "type": "ui-group",
+        "name": "Live Values",
+        "page": "166446b2c1e3c7af",
+        "width": "8",
+        "height": "12",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "4ef762651cee2cbc",
+        "type": "ui-group",
+        "name": "Averages",
+        "page": "166446b2c1e3c7af",
+        "width": "4",
+        "height": "4",
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": false,
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "2977da39dd51f2b9",
+        "type": "ui-group",
+        "name": "History",
+        "page": "166446b2c1e3c7af",
+        "width": "12",
+        "height": "3",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "e48baaf4050cd8d7",
+        "type": "ui-group",
+        "name": "Commands",
+        "page": "166446b2c1e3c7af",
+        "width": "4",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "5b4987d1ca841926",
+        "type": "mqtt in",
+        "z": "549913a62e40ddb6",
+        "name": "MQTT Data",
+        "topic": "bbm460/yavuzselimcakir/2200356045/tempmonitor/data",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "3a25b4694469f58d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 580,
+        "wires": [
+            [
+                "06210bd786e381a7",
+                "d510be79fd23e136",
+                "dbc86c6ae00ede15",
+                "3f3615f0e445611d",
+                "ae999f3eb04c0217",
+                "31f36d0dea8f2d97",
+                "0b13cf62551d1aeb",
+                "088ba1ec55371888",
+                "7edce101a376ac6c",
+                "e3e6fe438a44997e",
+                "f119dbbcd1ef3c89"
+            ]
+        ]
+    },
+    {
+        "id": "9035d20d8b7e29a7",
+        "type": "debug",
+        "z": "549913a62e40ddb6",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "bea9c243850ca24b",
+        "type": "ui-gauge",
+        "z": "549913a62e40ddb6",
+        "name": "Temperature Gauge",
+        "group": "078f552ae8c93425",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "-100",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "35",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "-100.0",
+        "max": "100.0",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 800,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "06210bd786e381a7",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "temperature Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.temperature)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 620,
+        "wires": [
+            [
+                "bea9c243850ca24b",
+                "514f9c6754783ed0"
+            ]
+        ]
+    },
+    {
+        "id": "d510be79fd23e136",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "humidity Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.humidity)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 540,
+        "wires": [
+            [
+                "1b34b195b50b1a10",
+                "f66f9608802b7244"
+            ]
+        ]
+    },
+    {
+        "id": "1b34b195b50b1a10",
+        "type": "ui-gauge",
+        "z": "549913a62e40ddb6",
+        "g": "4391573b30b94a2b",
+        "name": "Humidity Gauge",
+        "group": "078f552ae8c93425",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "60",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "80",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "100.0",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 780,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c205817d60362aec",
+        "type": "debug",
+        "z": "549913a62e40ddb6",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "dbc86c6ae00ede15",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "airQuality Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = data.airQualityStatus\n\nreturn msg\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 740,
+        "wires": [
+            [
+                "f0195649ebc85e04",
+                "76394a900fb8cecc"
+            ]
+        ]
+    },
+    {
+        "id": "76394a900fb8cecc",
+        "type": "debug",
+        "z": "549913a62e40ddb6",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "3f3615f0e445611d",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "heatIndex Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.heatIndex)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 420,
+        "wires": [
+            [
+                "292c80986add1d1d",
+                "fe752011d6630d40"
+            ]
+        ]
+    },
+    {
+        "id": "60e57ade1cea8f5e",
+        "type": "debug",
+        "z": "549913a62e40ddb6",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "292c80986add1d1d",
+        "type": "ui-gauge",
+        "z": "549913a62e40ddb6",
+        "name": "Heat Index Gauge",
+        "group": "078f552ae8c93425",
+        "order": 6,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Heat Index",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "-100",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "35",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "-100.0",
+        "max": "100.0",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 790,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ae999f3eb04c0217",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "status Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = data.status\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 860,
+        "wires": [
+            [
+                "b1935f6adfe45faa",
+                "0f0958dee3847749"
+            ]
+        ]
+    },
+    {
+        "id": "b1935f6adfe45faa",
+        "type": "debug",
+        "z": "549913a62e40ddb6",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "514f9c6754783ed0",
+        "type": "ui-chart",
+        "z": "549913a62e40ddb6",
+        "group": "2977da39dd51f2b9",
+        "name": "Temperature History",
+        "label": "Temperature History",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "-100",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "3",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 800,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "19ba626304574368",
+        "type": "ui-chart",
+        "z": "549913a62e40ddb6",
+        "group": "2977da39dd51f2b9",
+        "name": "Air Quality History",
+        "label": "Air Quality History",
+        "order": 4,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "4095",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "3",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 790,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "31f36d0dea8f2d97",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "airQualityRaw Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.airQualityRaw)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 300,
+        "wires": [
+            [
+                "662389526f4da0cc",
+                "19ba626304574368"
+            ]
+        ]
+    },
+    {
+        "id": "662389526f4da0cc",
+        "type": "ui-gauge",
+        "z": "549913a62e40ddb6",
+        "name": "Air Quality Gauge",
+        "group": "078f552ae8c93425",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Air Quality",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cff7c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1366",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2731",
+                "color": "#fe4c20",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "4095",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 790,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0b13cf62551d1aeb",
+        "type": "ui-slider",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "name": "Data Interval",
+        "label": "Set Data Interval    (ms)          ",
+        "tooltip": "",
+        "order": 1,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "bbm460/yavuzselimcakir/2200356045/tempmonitor/command",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "true",
+        "min": "1000",
+        "max": "10000",
+        "step": "500",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": true,
+        "x": 530,
+        "y": 1000,
+        "wires": [
+            [
+                "8e6d293adef10ce0"
+            ]
+        ]
+    },
+    {
+        "id": "8e6d293adef10ce0",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "Build SET_INTERVAL Command",
+        "func": "msg.payload = \"SET_INTERVAL:\" + msg.payload\nmsg.topic = \"bbm460/yavuzselimcakir/2200356045/tempmonitor/command\"\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 1000,
+        "wires": [
+            [
+                "f20cd525c5207dab"
+            ]
+        ]
+    },
+    {
+        "id": "a398e2f603bdd507",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "Build SET_WARNING Command",
+        "func": "msg.payload = \"SET_WARNING:\" + msg.payload\nmsg.topic = \"bbm460/yavuzselimcakir/2200356045/tempmonitor/command\"\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 1060,
+        "wires": [
+            [
+                "fb09953962b00715"
+            ]
+        ]
+    },
+    {
+        "id": "088ba1ec55371888",
+        "type": "ui-slider",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "name": "Warning Interval",
+        "label": "Set Min Warning Temp",
+        "tooltip": "",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "bbm460/yavuzselimcakir/2200356045/tempmonitor/command",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": "-100",
+        "max": "100",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": true,
+        "x": 540,
+        "y": 1060,
+        "wires": [
+            [
+                "a398e2f603bdd507"
+            ]
+        ]
+    },
+    {
+        "id": "81dbe7e8023f1675",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "Build SET_CRITICAL Command",
+        "func": "msg.payload = \"SET_CRITICAL:\" + msg.payload\nmsg.topic = \"bbm460/yavuzselimcakir/2200356045/tempmonitor/command\"\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 1120,
+        "wires": [
+            [
+                "a7066c0561c2df38"
+            ]
+        ]
+    },
+    {
+        "id": "e3e6fe438a44997e",
+        "type": "ui-slider",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "name": "Critical Interval",
+        "label": "Set Min Critical Temp",
+        "tooltip": "",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "bbm460/yavuzselimcakir/2200356045/tempmonitor/command",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": "-100",
+        "max": "100",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": true,
+        "x": 540,
+        "y": 1120,
+        "wires": [
+            [
+                "81dbe7e8023f1675"
+            ]
+        ]
+    },
+    {
+        "id": "f66f9608802b7244",
+        "type": "ui-chart",
+        "z": "549913a62e40ddb6",
+        "group": "2977da39dd51f2b9",
+        "name": "Humidity History",
+        "label": "Humidity History",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "3",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 780,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f20cd525c5207dab",
+        "type": "mqtt out",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3a25b4694469f58d",
+        "x": 1070,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "fb09953962b00715",
+        "type": "mqtt out",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3a25b4694469f58d",
+        "x": 1070,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "a7066c0561c2df38",
+        "type": "mqtt out",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3a25b4694469f58d",
+        "x": 1070,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "241a7deeb6c86608",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "Build RESET_STATS Command",
+        "func": "msg.topic = \"bbm460/yavuzselimcakir/2200356045/tempmonitor/command\"\nmsg.payload = \"RESET_STATS\"\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 1180,
+        "wires": [
+            [
+                "a1a1659acc40a52d"
+            ]
+        ]
+    },
+    {
+        "id": "a1a1659acc40a52d",
+        "type": "mqtt out",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3a25b4694469f58d",
+        "x": 1070,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "7edce101a376ac6c",
+        "type": "ui-button",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "name": "Reset Stats",
+        "label": "Reset Stats",
+        "order": 10,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "RESET_STATS",
+        "payloadType": "str",
+        "topic": "bbm460/yavuzselimcakir/2200356045/tempmonitor/command",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 530,
+        "y": 1180,
+        "wires": [
+            [
+                "241a7deeb6c86608"
+            ]
+        ]
+    },
+    {
+        "id": "1bd32f15bcafc067",
+        "type": "mqtt in",
+        "z": "549913a62e40ddb6",
+        "name": "MQTT Data",
+        "topic": "bbm460/yavuzselimcakir/2200356045/tempmonitor/stats",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "3a25b4694469f58d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 1360,
+        "wires": [
+            [
+                "7da752660c961199",
+                "2eacd7a6ee72666c",
+                "f35017920fe92b6d",
+                "cd5d108b9e8c8531",
+                "0b53ad320db9bae0"
+            ]
+        ]
+    },
+    {
+        "id": "2eacd7a6ee72666c",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "avgHumidity Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.avgHumidity)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 1420,
+        "wires": [
+            [
+                "7448f2c3da25326b"
+            ]
+        ]
+    },
+    {
+        "id": "7da752660c961199",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "avgTemperature Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.avgTemperature)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 1360,
+        "wires": [
+            [
+                "f65adfbfe00e0396"
+            ]
+        ]
+    },
+    {
+        "id": "cd5d108b9e8c8531",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "avgHeatIndex Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.avgHeatIndex)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 1540,
+        "wires": [
+            [
+                "cc15f13cf54ca242"
+            ]
+        ]
+    },
+    {
+        "id": "f35017920fe92b6d",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "avgAirQuality Func",
+        "func": "let data = msg.payload\n\nif (typeof data === \"string\") {\n    data = JSON.parse(data)\n}\n\nmsg.payload = Number(data.avgAirQuality)\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 1480,
+        "wires": [
+            [
+                "419aeec9ac0e3b3d"
+            ]
+        ]
+    },
+    {
+        "id": "fe752011d6630d40",
+        "type": "ui-chart",
+        "z": "549913a62e40ddb6",
+        "group": "2977da39dd51f2b9",
+        "name": "Heat Index History",
+        "label": "Heat Index History",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "3",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 790,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f0195649ebc85e04",
+        "type": "ui-text",
+        "z": "549913a62e40ddb6",
+        "group": "078f552ae8c93425",
+        "order": 2,
+        "width": "4",
+        "height": "2",
+        "name": "",
+        "label": "Air Quality Status: ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "35",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 790,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "0f0958dee3847749",
+        "type": "ui-text",
+        "z": "549913a62e40ddb6",
+        "group": "078f552ae8c93425",
+        "order": 1,
+        "width": "4",
+        "height": "2",
+        "name": "",
+        "label": "Temperature Status: ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "35",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 800,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "0b53ad320db9bae0",
+        "type": "ui-text",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Average Stats",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": true,
+        "font": "",
+        "fontSize": "20",
+        "color": "#292929",
+        "wrapText": false,
+        "className": "",
+        "value": "",
+        "valueType": "str",
+        "x": 540,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "f65adfbfe00e0396",
+        "type": "ui-text",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "order": 6,
+        "width": "4",
+        "height": "1",
+        "name": "Average Temperature",
+        "label": "Average Temperature",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "15",
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 800,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "7448f2c3da25326b",
+        "type": "ui-text",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "order": 7,
+        "width": "4",
+        "height": "1",
+        "name": "Average Humidity",
+        "label": "Average Humidity",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "15",
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 790,
+        "y": 1420,
+        "wires": []
+    },
+    {
+        "id": "419aeec9ac0e3b3d",
+        "type": "ui-text",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "order": 9,
+        "width": "4",
+        "height": "1",
+        "name": "Average Air Quality",
+        "label": "Average Air Quality",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "15",
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 790,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "cc15f13cf54ca242",
+        "type": "ui-text",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "order": 8,
+        "width": "4",
+        "height": "1",
+        "name": "Average Heat Index",
+        "label": "Average Heat Index",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": true,
+        "font": "Arial,Arial,Helvetica,sans-serif",
+        "fontSize": "15",
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 800,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "9e94595be357487d",
+        "type": "inject",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "35",
+        "payloadType": "num",
+        "x": 330,
+        "y": 1120,
+        "wires": [
+            [
+                "e3e6fe438a44997e"
+            ]
+        ]
+    },
+    {
+        "id": "0b6c8431411fcd64",
+        "type": "inject",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "30",
+        "payloadType": "num",
+        "x": 330,
+        "y": 1060,
+        "wires": [
+            [
+                "088ba1ec55371888"
+            ]
+        ]
+    },
+    {
+        "id": "97c87715ee4e890d",
+        "type": "inject",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "2000",
+        "payloadType": "num",
+        "x": 330,
+        "y": 1000,
+        "wires": [
+            [
+                "0b13cf62551d1aeb"
+            ]
+        ]
+    },
+    {
+        "id": "f119dbbcd1ef3c89",
+        "type": "ui-button",
+        "z": "549913a62e40ddb6",
+        "group": "e48baaf4050cd8d7",
+        "name": "Reset Limits",
+        "label": "Return to Default Temperature Values",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "RESET_LIMITS",
+        "payloadType": "str",
+        "topic": "bbm460/yavuzselimcakir/2200356045/tempmonitor/command",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 530,
+        "y": 1240,
+        "wires": [
+            [
+                "894180761998c7b9"
+            ]
+        ]
+    },
+    {
+        "id": "894180761998c7b9",
+        "type": "function",
+        "z": "549913a62e40ddb6",
+        "name": "Build SET_INTERVAL Command",
+        "func": "msg.topic = \"bbm460/yavuzselimcakir/2200356045/tempmonitor/command\"\nmsg.payload = \"RESET_LIMITS\"\n\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 1240,
+        "wires": [
+            [
+                "c932fe800313fff9"
+            ]
+        ]
+    },
+    {
+        "id": "c932fe800313fff9",
+        "type": "mqtt out",
+        "z": "549913a62e40ddb6",
+        "name": "",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3a25b4694469f58d",
+        "x": 1070,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "7d4548eb7a3f3360",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]
